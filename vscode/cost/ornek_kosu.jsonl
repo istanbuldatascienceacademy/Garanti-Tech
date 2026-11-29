@@ -1,0 +1,73 @@
+{"type": "session.created", "data": {"sessionId": "ornek-kosu-1"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t1"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 20000, "cacheReadTokens": 0, "cacheWriteTokens": 20000, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "tool_calls", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 20700, "tokenLimit": 272000}}
+{"type": "tool.execution_start", "data": {"toolCallId": "c0", "name": "police_ara"}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "c0", "success": true}}
+{"type": "assistant.turn_end", "data": {"turnId": "t1"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t2"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 3000, "cacheReadTokens": 20000, "cacheWriteTokens": 0, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "tool_calls", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 23700, "tokenLimit": 272000}}
+{"type": "tool.execution_start", "data": {"toolCallId": "c1", "name": "hasar_gecmisi"}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "c1", "success": true}}
+{"type": "assistant.turn_end", "data": {"turnId": "t2"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t3"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 6000, "cacheReadTokens": 20000, "cacheWriteTokens": 0, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "tool_calls", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 26700, "tokenLimit": 272000}}
+{"type": "tool.execution_start", "data": {"toolCallId": "c2", "name": "standart_getir"}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "c2", "success": true}}
+{"type": "assistant.turn_end", "data": {"turnId": "t3"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t4"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 9000, "cacheReadTokens": 20000, "cacheWriteTokens": 0, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "tool_calls", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 29700, "tokenLimit": 272000}}
+{"type": "tool.execution_start", "data": {"toolCallId": "c3", "name": "reasurans_limiti"}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "c3", "success": true}}
+{"type": "assistant.turn_end", "data": {"turnId": "t4"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t5"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 12000, "cacheReadTokens": 20000, "cacheWriteTokens": 0, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "tool_calls", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 32700, "tokenLimit": 272000}}
+{"type": "tool.execution_start", "data": {"toolCallId": "c4", "name": "dosya_oku"}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "c4", "success": true}}
+{"type": "assistant.turn_end", "data": {"turnId": "t5"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t6"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 15000, "cacheReadTokens": 20000, "cacheWriteTokens": 0, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "tool_calls", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 35700, "tokenLimit": 272000}}
+{"type": "tool.execution_start", "data": {"toolCallId": "c5", "name": "police_ara"}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "c5", "success": true}}
+{"type": "assistant.turn_end", "data": {"turnId": "t6"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t7"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 18000, "cacheReadTokens": 20000, "cacheWriteTokens": 0, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "tool_calls", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 38700, "tokenLimit": 272000}}
+{"type": "tool.execution_start", "data": {"toolCallId": "c6", "name": "hasar_gecmisi"}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "c6", "success": true}}
+{"type": "assistant.turn_end", "data": {"turnId": "t7"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t8"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 21000, "cacheReadTokens": 20000, "cacheWriteTokens": 0, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "tool_calls", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 41700, "tokenLimit": 272000}}
+{"type": "tool.execution_start", "data": {"toolCallId": "c7", "name": "standart_getir"}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "c7", "success": true}}
+{"type": "assistant.turn_end", "data": {"turnId": "t8"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t9"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 24000, "cacheReadTokens": 20000, "cacheWriteTokens": 0, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "tool_calls", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 44700, "tokenLimit": 272000}}
+{"type": "tool.execution_start", "data": {"toolCallId": "c8", "name": "reasurans_limiti"}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "c8", "success": true}}
+{"type": "assistant.turn_end", "data": {"turnId": "t9"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t10"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 27000, "cacheReadTokens": 20000, "cacheWriteTokens": 0, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "tool_calls", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 47700, "tokenLimit": 272000}}
+{"type": "tool.execution_start", "data": {"toolCallId": "c9", "name": "dosya_oku"}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "c9", "success": true}}
+{"type": "assistant.turn_end", "data": {"turnId": "t10"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t11"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 30000, "cacheReadTokens": 20000, "cacheWriteTokens": 0, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "tool_calls", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 50700, "tokenLimit": 272000}}
+{"type": "tool.execution_start", "data": {"toolCallId": "c10", "name": "police_ara"}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "c10", "success": true}}
+{"type": "assistant.turn_end", "data": {"turnId": "t11"}}
+{"type": "assistant.turn_start", "data": {"turnId": "t12"}}
+{"type": "assistant.usage", "data": {"model": "claude-sonnet-5.5", "inputTokens": 33000, "cacheReadTokens": 20000, "cacheWriteTokens": 0, "outputTokens": 700, "reasoningTokens": 180, "duration": 4200, "timeToFirstTokenMs": 820, "finishReason": "stop", "cost": 1}}
+{"type": "session.usage_info", "data": {"currentTokens": 53700, "tokenLimit": 272000}}
+{"type": "assistant.turn_end", "data": {"turnId": "t12"}}
+{"type": "session.usage_metrics", "data": {"totalNanoAiu": 59200000000}}
+{"type": "session.idle", "data": {}}

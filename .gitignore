@@ -1,0 +1,9 @@
+# kurulum.sh üretir — makineye özgü mutlak yollar içerir, commit edilmez
+.mcp.json
+.vscode/mcp.json
+.venv/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

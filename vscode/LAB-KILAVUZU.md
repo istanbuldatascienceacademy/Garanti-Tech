@@ -321,7 +321,7 @@ on kat büyük çıkıyor.
 
 ---
 
-## 1.4 `applyTo` farkını ölçün ⏱ 8 dk
+## 1.4 `applyTo` farkını ölçün ⏱ 6 dk
 
 **Yapın**
 

@@ -708,7 +708,7 @@ ve bu bir tur daha demektir.
 
 ## Lab 4 · Canlı izleme ve bütçe
 
-**~35 dakika.** Çıkacağınız yer: bir agent koşusunun tüketimini **koşu
+**~50 dakika.** Çıkacağınız yer: bir agent koşusunun tüketimini **koşu
 devam ederken** gördünüz.
 
 Buraya kadarki her ölçüm geçmişe bakıyordu: Billing ekranı dünü
@@ -888,7 +888,8 @@ yüzeyleri kapatıyor.
 | Önbellek okuma / girdi oranı | SDK `assistant.usage` |
 | Uzun bağlama giren tur | hesaplanır |
 | Kullanıcı başına günlük kredi | usage metrics API |
-| **Kabul oranı** | **ölçmeniz gerekiyor — hazır kaynağı yok** |
+| **Kabul oranı** | **iki ayrı tanımı var — 4.7** |
+| **Agent koşusu kabul oranı** | **hiçbir yerde yok — 4.8** |
 
 > [!WARNING]
 > **Toplamı izlemeyin, koşu başına izleyin.** Düşen bir toplam,
@@ -899,6 +900,61 @@ yüzeyleri kapatıyor.
 > **%5 arttı** — sebebi daha ağır iş yüküydü, başarısız bir düzeltme
 > değil. Bunu ancak koşu başına rakamla ayırt edebildiler.
 
+### 4.7 İki kabul oranını hesaplayın
+
+```bash
+python cost/kabul_orani.py
+```
+
+"Kabul oranı" tek bir sayı değil:
+
+| Tanım | Formül | Kim kullanıyor |
+|---|---|---|
+| **Sayıya göre** | `total_code_acceptances / total_code_suggestions` | GitHub panosu |
+| **Satıra göre** | `total_code_lines_accepted / total_code_lines_suggested` | Copilot Metrics Viewer |
+
+Örnek veride sayıya göre **%42,0**, satıra göre **%20,0** — iki kat fark.
+Sebep: bir kabul, öneri bir satır da olsa on iki satır da olsa **+1**
+sayılıyor.
+
+> [!IMPORTANT]
+> Her dilin kendi içinde iki oranı **aynı** (java %10/%10, sql %50/%50).
+> Buna rağmen toplamlar tutmuyor, çünkü biri öneri sayısıyla diğeri
+> satır sayısıyla ağırlıklandırıyor. `SATIR/ÖNERİ` sütununa bakın.
+
+Çıktının altındaki ⚠ bloğunu da okuyun: kabul sayısı dolu, öneri sayısı
+sıfır gelen satırlar gerçek organizasyon verilerinde bildirildi. Araç
+onları toplamın dışında bırakıyor.
+
+**Kurumunuzda hangi tanım raporlanıyor?** Bilmiyorsanız öğrenin — ilk
+sorulacak soru bu.
+
+### 4.8 Agent koşusunun kabul oranını siz tanımlayın
+
+```bash
+python cost/kabul_defteri.py
+```
+
+4.7'deki iki oran da yalnızca **kod tamamlama** için. Tamamlama kredi
+yakmıyor. Parayı yakan yüzey sohbet ve agent — ve onun kabul oranı
+hiçbir yerde yok. Kurum **bedava** olanı ölçüyor, **pahalı** olanı
+ölçmüyor.
+
+Tek çare defteri kendinizin tutması — `cost/kabul-defteri.csv`,
+üç kolon: `kosu,kredi,karar`.
+
+| | Sayıya göre | Krediye göre |
+|---|---|---|
+| Dar tanım (kullanıldı) | %50,0 | **%5,0** |
+| Geniş tanım (+düzeltildi) | %75,0 | **%10,2** |
+
+Dört koşunun üçü işe yaramış — %75 başarı gibi görünüyor. Ama kredinin
+**%89,8'i** çöpe giden tek koşuda.
+
+Kendi koşularınızı ekleyip tekrar çalıştırın. **"düzeltildi" kabul
+sayılacak mı** sorusu teknik değil, kurum kararı — Lab 5'teki politikaya
+yazın.
+
 **Lab 4 çıktıları**
 
 - [ ] Canlı izleyici çalıştırıldı, tur başına kredi artışı görüldü
@@ -908,6 +964,8 @@ yüzeyleri kapatıyor.
 - [ ] Bilinmeyen model uyarısı görüldü
 - [ ] Bütçe kapsamı ve **durdurma anahtarı** kayda geçti
 - [ ] İzlenecek metrikler seçildi, **kabul oranı dahil**
+- [ ] İki kabul oranı hesaplandı, aradaki fark görüldü
+- [ ] Kredi ağırlıklı kabul defteri başlatıldı
 
 ---
 

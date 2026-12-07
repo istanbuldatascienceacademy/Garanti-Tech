@@ -1,0 +1,64 @@
+{
+  "_aciklama": [
+    "GitHub Copilot metrics API'sinin döndürdüğü gövdenin sadeleştirilmiş",
+    "bir örneği. Alan adları gerçek API ile birebir aynı; sayılar bir",
+    "sigorta ekibinin bir haftasını temsil edecek şekilde kurgulandı.",
+    "",
+    "typescript satırı kasıtlı olarak BOZUK: kabul sayısı dolu ama öneri",
+    "sayısı sıfır. Bu gerçek bir vaka — GitHub topluluğunda birden fazla",
+    "organizasyon aynı şikayeti bildirdi. Bölen sıfır olduğu için o satırın",
+    "oranı hesaplanamaz; araç onu toplamın dışında bırakıp ayrıca uyarır.",
+    "",
+    "Kendi kurumunuzun verisini almak için:",
+    "  GET /orgs/{org}/copilot/metrics",
+    "  Accept: application/vnd.github+json"
+  ],
+  "date": "2026-11-18",
+  "copilot_ide_code_completions": {
+    "editors": [
+      {
+        "name": "vscode",
+        "models": [
+          {
+            "name": "default",
+            "is_custom_model": false,
+            "languages": [
+              {
+                "name": "java",
+                "total_engaged_users": 14,
+                "total_code_suggestions": 200,
+                "total_code_acceptances": 20,
+                "total_code_lines_suggested": 2400,
+                "total_code_lines_accepted": 240
+              },
+              {
+                "name": "sql",
+                "total_engaged_users": 11,
+                "total_code_suggestions": 500,
+                "total_code_acceptances": 250,
+                "total_code_lines_suggested": 500,
+                "total_code_lines_accepted": 250
+              },
+              {
+                "name": "properties",
+                "total_engaged_users": 9,
+                "total_code_suggestions": 300,
+                "total_code_acceptances": 150,
+                "total_code_lines_suggested": 300,
+                "total_code_lines_accepted": 150
+              },
+              {
+                "name": "typescript",
+                "total_engaged_users": 2,
+                "total_code_suggestions": 0,
+                "total_code_acceptances": 8,
+                "total_code_lines_suggested": 0,
+                "total_code_lines_accepted": 19
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

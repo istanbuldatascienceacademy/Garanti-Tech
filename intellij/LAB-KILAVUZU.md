@@ -38,10 +38,11 @@ Her adımda dört şey var:
 | 09:30–11:00 | 1 · Ne gönderiyorsunuz | 45 dk | **Lab 1** | 45 dk |
 | 11:15–12:45 | 2 · Neyi açıyorsunuz | 30 dk | **Lab 2** | 60 dk |
 | 13:45–15:00 | 3 · Ne ödüyorsunuz | 30 dk | **Lab 3** | 45 dk |
-| 15:15–16:15 | 4 · Ne görüyorsunuz | 25 dk | **Lab 4** | 35 dk |
-| 16:15–17:00 | 5 · Ne karar veriyorsunuz | 15 dk | **Lab 5** | 30 dk |
+| 15:15–16:30 | 4 · Ne görüyorsunuz | 25 dk | **Lab 4** | 50 dk |
+| 16:30–17:15 | 5 · Ne karar veriyorsunuz | 15 dk | **Lab 5** | 30 dk |
 
 Öğle arası **12:45–13:45**. Kurulum takılan varsa arada yetişiyoruz.
+
 
 ---
 
@@ -988,13 +989,14 @@ başlatmadan size adım listesini veriyor.
 
 <a id="lab4"></a>
 
-# Lab 4 · Canlı izleme ve bütçe · 35 dakika
+# Lab 4 · Canlı izleme ve bütçe · 50 dakika
 
 **Çıkacağınız yer:** bir agent koşusunun tüketimini **koşu devam ederken**
-gördünüz ve kurumunuzdaki bütçe anahtarının açık olup olmadığını biliyorsunuz.
+gördünüz, kurumunuzdaki bütçe anahtarının açık olup olmadığını biliyorsunuz
+ve harcamanın karşılığını ölçecek bir defteriniz var.
 
-> 4.1 ve 4.2 **herkeste çalışır** — paketteki örnek kaydı oynatıyor.
-> Ağ erişimi, kimlik doğrulama, SDK kurulumu gerekmiyor.
+> 4.1, 4.2, 4.7 ve 4.8 **herkeste çalışır** — pakete gömülü örnek veriyi
+> kullanıyor. Ağ erişimi, kimlik doğrulama, SDK kurulumu gerekmiyor.
 
 ---
 
@@ -1226,6 +1228,132 @@ printf '%s\n' '{"type":"assistant.usage","data":{"model":"gpt-7-henuz-yok","inpu
 
 ---
 
+## 4.7 İki kabul oranını hesaplayın ⏱ 7 dk
+
+4.6'daki tablonun son satırı "kabul oranı" diyordu. Şimdi o satırın
+neden zor olduğunu göreceksiniz: **"kabul oranı" tek bir sayı değil.**
+
+**Yapın:**
+
+```bash
+python cost/kabul_orani.py
+```
+
+**Görmeniz gereken (son bölüm):**
+
+```
+TOPLAM           1,000     420        3,200          640         3.2        42.0%        20.0%
+
+İKİ RAKAM, İKİ HİKÂYE
+  Sayıya göre : 42.0%   → GitHub panosunun gösterdiği
+  Satıra göre : 20.0%   → Copilot Metrics Viewer'ın hesapladığı
+  Aradaki fark: 2.1 kat
+```
+
+Aynı hafta, aynı ekip, aynı veri. **İki kat fark.**
+
+> [!IMPORTANT]
+> **Her dilin kendi içinde iki oranı AYNI** — java %10/%10, sql %50/%50.
+> Buna rağmen toplamlar tutmuyor.
+>
+> Sebep: sayıya göre oran **öneri sayısıyla**, satıra göre oran **satır
+> sayısıyla** ağırlıklandırıyor. `SATIR/ÖNERİ` sütununa bakın — java'da
+> 12,0, sql'de 1,0. Uzun tamamlamalar satır oranını aşağı çekiyor, kısa
+> tamamlamalar sayı oranını yukarı çekiyor.
+>
+> Bir metriğin bileşenleri uyuşurken toplamının uyuşmaması, **ağırlığın
+> nerede olduğunu** sormanız gerektiği anlamına gelir.
+
+| | Rakamınız | Nereden okunur |
+|---|---|---|
+| Sayıya göre oran | | `TOPLAM` satırı, `SAYIYA GÖRE` |
+| Satıra göre oran | | `TOPLAM` satırı, `SATIRA GÖRE` |
+| Toplamdan çıkarılan satır sayısı | | ⚠ bloğu |
+| Kurumunuzda hangisi raporlanıyor | | *bilmiyorsanız öyle yazın* |
+
+> [!CAUTION]
+> **Son satır boş kalmasın.** "Bilmiyorum" geçerli bir cevap ve odada en
+> sık çıkan cevap. Ama kuruma dönünce ilk sorulacak soru o: panodaki
+> rakam hangi tanım?
+
+**Bölen sıfır tuzağı:** çıktının altındaki ⚠ bloğunu okuyun. `typescript`
+satırında kabul sayısı 8, öneri sayısı 0. Bu kurgu değil — gerçek
+organizasyon verilerinde bildirilmiş bir durum. Bu araç o satırı toplamın
+**dışında** bırakıp ayrıca uyarıyor. Sizin panonuz ne yapıyor?
+
+- [ ] İki oran hesaplandı, aradaki fark görüldü
+- [ ] Bölen sıfır satırı fark edildi
+
+---
+
+## 4.8 Agent koşusunun kabul oranını siz tanımlayın ⏱ 8 dk
+
+4.7'deki iki oran da yalnızca **kod tamamlama** için var. Tamamlama
+ölçülmüyor, kredi yakmıyor.
+
+Parayı yakan yüzey sohbet ve agent — ve **onun kabul oranı diye bir şey
+yok.** Ne panoda, ne metrics API'sinde, ne SDK olaylarında.
+
+Yani kurum **bedava** olan yüzeyi ölçüyor, **pahalı** olanı ölçmüyor.
+Bu boşluğu kapatmanın tek yolu defteri kendinizin tutması.
+
+**Yapın:**
+
+```bash
+python cost/kabul_defteri.py
+```
+
+**Görmeniz gereken:**
+
+```
+                               SAYIYA GÖRE   KREDİYE GÖRE
+Dar tanım (kullanıldı)               50.0%           5.0%
+Geniş tanım (+düzeltildi)            75.0%          10.2%
+
+Atılan koşulara giden kredi: 59.20 / 65.90 = 89.8%
+```
+
+Dört koşunun üçü işe yaramış — **%75 başarı gibi görünüyor.** Ama
+kredinin **%89,8'i** çöpe giden tek koşuda.
+
+> [!IMPORTANT]
+> Bu 4.7'nin aynı dersi, pahalı yüzeyde: **ağırlık nerede?** Orada sayı
+> mı satır mı, burada sayı mı kredi mi. Rapora yazılacak olan **krediye
+> göre** sütun.
+
+**Şimdi kendi satırlarınızı ekleyin.** `cost/kabul-defteri.csv` dosyasını
+açın ve bugün yaptığınız koşuları girin — Lab 3.6'daki A/B koşusu ve
+4.1'deki örnek koşu dahil:
+
+```csv
+kosu,kredi,karar
+lab3-a-tek-soru,<kendi krediniz>,kullanildi
+lab3-b-agent,<kendi krediniz>,<kendi kararınız>
+```
+
+Sonra tekrar çalıştırın.
+
+| | Rakamınız |
+|---|---|
+| Kaç koşu girdiniz | |
+| Sayıya göre kabul oranı | |
+| **Krediye göre kabul oranı** | |
+| İkisi arasındaki fark | |
+
+> [!CAUTION]
+> **"düzeltildi" kabul sayılacak mı?** Bu teknik bir soru değil, kurum
+> kararı. İki tanım iki farklı rakam veriyor ve ikisi de savunulabilir.
+> Kararınızı **Lab 5.3'teki politika taslağına** yazın.
+
+**4.6'ya dönün.** Çizdiğiniz panoda "Kabul oranı" satırının kaynağı
+boştu. Artık boş değil: bu defter. Kaynağı yazın.
+
+- [ ] Defter çalıştırıldı, iki ağırlık karşılaştırıldı
+- [ ] Kendi koşuları girildi
+- [ ] "düzeltildi" kararı verildi ve politikaya not edildi
+
+---
+
 ### ✅ Lab 4 çıktıları
 
 - [ ] Canlı izleyici çalıştırıldı, tur başına kredi artışı görüldü
@@ -1235,6 +1363,8 @@ printf '%s\n' '{"type":"assistant.usage","data":{"model":"gpt-7-henuz-yok","inpu
 - [ ] Bilinmeyen model uyarısı görüldü
 - [ ] Kurumdaki bütçe kapsamı ve **durdurma anahtarı** kayda geçti
 - [ ] İzlenecek metrikler seçildi, kabul oranı dahil
+- [ ] **İki kabul oranı hesaplandı; hangisinin raporlandığı soruldu**
+- [ ] **Agent koşuları için kredi ağırlıklı defter başlatıldı**
 
 ---
 
@@ -1375,6 +1505,8 @@ sorunun cevabı yoksa bütçe politikanız sahada **ilk krizde kaldırılır.**
 | `python cost/agent_mode.py` | Agent döngüsü, sekiz bölüm |
 | `python cost/canli_izleme.py` | Canlı tüketim |
 | `python cost/canli_izleme.py --butce 40` | Bütçe eşiği |
+| `python cost/kabul_orani.py` | Kabul oranı, iki tanımla birden |
+| `python cost/kabul_defteri.py` | Agent koşuları için kredi ağırlıklı kabul oranı |
 
 | Kasım 2026 rakamları | |
 |---|---|
@@ -1394,19 +1526,18 @@ sorunun cevabı yoksa bütçe politikanız sahada **ilk krizde kaldırılır.**
 > **GitHub → Settings → Billing → Usage** ekranındadır.
 
 ---
----
-
----
 
 ## Gün bitti — yanınızda ne götürüyorsunuz
 
 - [ ] **Kendi rakamım** (Lab 3.1 · Billing ekranı)
 - [ ] **A/B koşumun dört satırı** (Lab 3.6)
 - [ ] **Bütçe kapsamım ve durdurma anahtarının durumu** (Lab 4.5)
+- [ ] **İki kabul oranım ve kurumumda hangisinin raporlandığı** (Lab 4.7)
+- [ ] **Kredi ağırlıklı kabul defterim** (Lab 4.8)
 - [ ] **Grup sayfam** — iki madde, ikisi de denetlenebilir (Lab 5.3)
 - [ ] **Yarın uygulayacağım tek kural** (Lab 5.4)
 
-> Bu beş satır bugünün kalıcı ürünü. Geri kalan her şey tekrar
+> Bu yedi satır bugünün kalıcı ürünü. Geri kalan her şey tekrar
 > okunabilir; bunlar sadece bugün üretilebilirdi.
 
 **Sorularınız için:** Zekeriya Beşiroğlu · Zekeriya.besiroglu@istdsa.com

@@ -802,7 +802,7 @@ compressed, and that is one more turn.
 
 ## Lab 4 · Live monitoring and budgets
 
-**~35 minutes.** Where you end up: you have seen an agent run's
+**~50 minutes.** Where you end up: you have seen an agent run's
 consumption **while it was still running**.
 
 Every measurement up to here looked backwards: the Billing screen shows
@@ -992,7 +992,8 @@ out of work; it closes the expensive surfaces.
 | Cache-read / input ratio | SDK `assistant.usage` |
 | Turns crossing into long context | computed |
 | Credits per user per day | usage metrics API |
-| **Acceptance rate** | **you have to measure it — there is no ready source** |
+| **Acceptance rate** | **it has two different definitions — 4.7** |
+| **Agent-run acceptance rate** | **it exists nowhere — 4.8** |
 
 > [!WARNING]
 > **Do not track the total; track per run.** A falling total can mean
@@ -1003,6 +1004,62 @@ out of work; it closes the expensive surfaces.
 > optimisation — the cause was a heavier workload, not a failed fix.
 > Only per-run figures made that distinction possible.
 
+### 4.7 Compute both acceptance rates
+
+```bash
+python cost/kabul_orani.py
+```
+
+"Acceptance rate" is not one number:
+
+| Definition | Formula | Who uses it |
+|---|---|---|
+| **By count** | `total_code_acceptances / total_code_suggestions` | GitHub's dashboard |
+| **By lines** | `total_code_lines_accepted / total_code_lines_suggested` | Copilot Metrics Viewer |
+
+On the sample data: **42.0%** by count, **20.0%** by lines — a factor of
+two. The reason: one acceptance counts as **+1** whether the suggestion
+was one line or twelve.
+
+> [!IMPORTANT]
+> Within each language the two rates are **identical** (java 10%/10%,
+> sql 50%/50%). The totals still disagree, because one weights by number
+> of suggestions and the other by number of lines. Look at the
+> `SATIR/ÖNERİ` (lines per suggestion) column.
+
+Read the ⚠ block under the output too: rows with acceptances but zero
+suggestions have been reported in real organisation data. The tool
+leaves them out of the total and says so.
+
+**Which definition does your organisation report?** If you don't know,
+find out — that is the first question you will be asked.
+
+### 4.8 Define the acceptance rate for agent runs yourself
+
+```bash
+python cost/kabul_defteri.py
+```
+
+Both rates in 4.7 exist only for **code completion**, and completion
+burns no credits. The surface that burns money is chat and agent — and
+its acceptance rate exists nowhere. The organisation measures what is
+**free** and not what is **expensive**.
+
+The only fix is keeping the ledger yourself — `cost/kabul-defteri.csv`,
+three columns: `kosu,kredi,karar` (run, credits, verdict).
+
+| | By count | By credit |
+|---|---|---|
+| Narrow (used) | 50.0% | **5.0%** |
+| Broad (+edited) | 75.0% | **10.2%** |
+
+Three of four runs were useful — that looks like 75% success. But
+**89.8%** of the credits went to the single run that was thrown away.
+
+Add your own runs and re-run it. Whether **"edited" counts as accepted**
+is not a technical question but an organisational one — write the answer
+into the Lab 5 policy.
+
 **Lab 4 outputs**
 
 - [ ] Live monitor run, per-turn credit climb seen
@@ -1012,6 +1069,8 @@ out of work; it closes the expensive surfaces.
 - [ ] Unknown-model warning seen
 - [ ] Budget scope and the **stop switch** recorded
 - [ ] Metrics chosen, **including acceptance rate**
+- [ ] Both acceptance rates computed, the gap seen
+- [ ] Credit-weighted acceptance ledger started
 
 ---
 

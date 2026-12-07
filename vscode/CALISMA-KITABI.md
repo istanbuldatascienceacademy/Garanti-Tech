@@ -71,8 +71,8 @@ dosyayı yedekler, başka sunucularınızı korur). Birden fazla kez
 | 09:30–11:00 | [1 · Ne gönderiyorsunuz](#bolum1) | 45 dk | 45 dk | Talimat dosyaları |
 | 11:15–12:45 | [2 · Neyi açıyorsunuz](#bolum2) | 30 dk | 60 dk | MCP ve sınırlar |
 | 13:45–15:00 | [3 · Ne ödüyorsunuz](#bolum3) | 30 dk | 45 dk | Token ekonomisi, agent döngüsü |
-| 15:15–16:15 | [4 · Ne görüyorsunuz](#bolum4) | 25 dk | 35 dk | **Canlı izleme ve bütçe** |
-| 16:15–17:00 | [5 · Ne karar veriyorsunuz](#bolum5) | 15 dk | 30 dk | Kaldıraçlar, politika taslağı |
+| 15:15–16:30 | [4 · Ne görüyorsunuz](#bolum4) | 25 dk | 50 dk | **Canlı izleme, bütçe ve kabul oranı** |
+| 16:30–17:15 | [5 · Ne karar veriyorsunuz](#bolum5) | 15 dk | 30 dk | Kaldıraçlar, politika taslağı |
 
 Öğle arası **12:45–13:45**. Adım adım lab kılavuzu ayrı belgede:
 `LAB-KILAVUZU.md`
@@ -1169,7 +1169,7 @@ rakamlara bakmak.
 
 ---
 
-## Lab 4 · 35 dakika
+## Lab 4 · 50 dakika
 
 **Hedef:** bir agent koşusunun tüketimini canlı görmek ve bütçe eşiğinin
 nerede tetiklendiğini ölçmek.
@@ -1331,8 +1331,69 @@ GitHub'da bütçe oluşturun ve şu üçünü kayda geçirin:
 | Çağrı başına token kırılımı | | AI usage CSV |
 | **Kabul oranı** | | **ölçmeniz gerekiyor** |
 
-> Son satırın hazır kaynağı yok. Kimse size vermiyor. Ölçmezseniz
-> ucuzlatma her zaman başarılı görünür.
+> Son satır diğerlerine benzemiyor: hazır kaynağı **var ama iki ayrı
+> tanımla**, ve asıl parayı yakan yüzey için hiç yok. 4.7 ve 4.8 tam
+> bunu çözüyor. Ölçmezseniz ucuzlatma her zaman başarılı görünür.
+
+### 4.7 İki kabul oranını hesaplayın
+
+```bash
+python cost/kabul_orani.py
+```
+
+"Kabul oranı" tek bir sayı değil. Aynı veriden iki farklı hesap çıkıyor:
+
+| Tanım | Formül | Kim kullanıyor |
+|---|---|---|
+| **Sayıya göre** | `total_code_acceptances / total_code_suggestions` | GitHub panosu |
+| **Satıra göre** | `total_code_lines_accepted / total_code_lines_suggested` | Copilot Metrics Viewer |
+
+Paketteki örnek veride sayıya göre **%42,0**, satıra göre **%20,0**.
+İki kat fark.
+
+Sebep: `total_code_acceptances`, öneri bir satır da olsa on iki satır da
+olsa **+1** sayıyor. Sayı oranı kısa tamamlamalara, satır oranı uzun
+tamamlamalara ağırlık veriyor. Her dilin kendi içinde iki oranı aynı
+olduğu hâlde **toplamlar tutmuyor** — çünkü iki hesap farklı şeyle
+ağırlıklandırıyor.
+
+> **Bölen sıfır tuzağı.** Gerçek organizasyon verilerinde kabul sayısı
+> dolu, öneri sayısı sıfır gelen satırlar bildirildi. Oran
+> hesaplanamıyor. Araç böyle satırları toplamın dışında bırakıp ayrıca
+> uyarıyor. Sizin panonuz ne yapıyor?
+
+| | Cevabınız |
+|---|---|
+| Kurumunuzda hangi tanım raporlanıyor | |
+
+### 4.8 Agent koşusunun kabul oranını siz tanımlayın
+
+```bash
+python cost/kabul_defteri.py
+```
+
+4.7'deki iki oran da yalnızca **kod tamamlama** için var. Tamamlama
+kredi yakmıyor. Parayı yakan yüzey sohbet ve agent — ve onun kabul
+oranı **hiçbir yerde yok**: ne panoda, ne metrics API'sinde, ne SDK
+olaylarında.
+
+Kurum bedava olan yüzeyi ölçüyor, pahalı olanı ölçmüyor. Tek çare
+defteri kendinizin tutması: `kosu,kredi,karar`.
+
+Paketteki örnek defterde:
+
+| | Sayıya göre | Krediye göre |
+|---|---|---|
+| Dar tanım (kullanıldı) | %50,0 | **%5,0** |
+| Geniş tanım (+düzeltildi) | %75,0 | **%10,2** |
+
+Dört koşunun üçü işe yaramış — %75 başarı gibi görünüyor. Ama kredinin
+**%89,8'i** çöpe giden tek koşuda. 4.7'nin aynı dersi, pahalı yüzeyde:
+**ağırlık nerede?**
+
+> **"düzeltildi" kabul sayılacak mı?** Teknik bir soru değil, kurum
+> kararı. İki tanım iki rakam veriyor, ikisi de savunulabilir. Kararı
+> Lab 5'teki politika taslağına yazın.
 
 ### Lab 4 çıktıları
 
@@ -1343,6 +1404,8 @@ GitHub'da bütçe oluşturun ve şu üçünü kayda geçirin:
 - [ ] Bilinmeyen model uyarısı görüldü
 - [ ] Kurumdaki bütçe kapsamı ve **durdurma anahtarı** kayda geçti
 - [ ] İzlenecek metrikler seçildi, kabul oranı dahil
+- [ ] İki kabul oranı hesaplandı; kurumda hangisinin raporlandığı soruldu
+- [ ] Agent koşuları için kredi ağırlıklı defter başlatıldı
 
 ---
 

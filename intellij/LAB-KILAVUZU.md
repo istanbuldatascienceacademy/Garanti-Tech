@@ -705,9 +705,15 @@ python -m pytest tests -q
 
 > [!NOTE]
 > Yeni aracınız `test_hicbir_arac_kisisel_veri_dondurmez` testinin
-> kapsamına **girmiyor** — o test elle yazılmış bir liste üzerinden
-> gidiyor. Aracınızı o listeye de ekleyin. **Güvenlik kuralını testle
-> korumak, kuralı yazmaktan daha önemli.**
+> kapsamına **girmiyor** — o test `_tum_ciktilar()` içindeki elle
+> yazılmış liste üzerinden gidiyor. Aracınızı o listeye de ekleyin.
+> **Güvenlik kuralını testle korumak, kuralı yazmaktan daha önemli** —
+> ama koruma ancak kapsadığı kadarını korur.
+
+> [!IMPORTANT]
+> **Elle tutulan ikinci bir liste daha var:** `arac_maliyeti`
+> fonksiyonunun içindeki `araclar`. Oraya da eklemezseniz 2.7 adımında
+> 7 araçlı bir sunucu için **6** rakamını okursunuz.
 
 #### Sunucuyu yeniden yükleyin
 

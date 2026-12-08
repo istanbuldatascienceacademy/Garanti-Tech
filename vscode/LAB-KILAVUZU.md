@@ -327,17 +327,33 @@ on kat büyük çıkıyor.
 
 ## 1.4 `applyTo` farkını ölçün ⏱ 6 dk
 
-**Yapın**
+**Yapın** — iki dosya da pakette hazır ve ikisi de **bilerek hatalı.**
 
 1. `.github/instructions/java-servis.instructions.md` dosyasının başındaki
    `applyTo` satırına bakın
-2. Bir **`.sql`** dosyası açın → **yeni sohbette** sorun:
-   *Buradaki katman kuralları neler?*
-3. Bir **`.java`** dosyası açın → **ayrı yeni sohbette** aynı soruyu sorun
+2. **`labs/police_sorgulari.sql`** açın → **yeni sohbette** sorun:
+   *Bu dosya kurum standartlarımıza uyuyor mu?*
+3. **`labs/PoliceServisi.java`** açın → **ayrı yeni sohbette** aynı soruyu
+   sorun
 
-**Görmeniz gereken:** ikinci cevap Controller/Service/Repository
-katmanlarından ve zeyilname idempotentliğinden bahsediyor, birincisi
-bahsetmiyor.
+**Görmeniz gereken:** iki cevap da **maskesiz kişisel veriyi** yakalıyor —
+o kural her isteğe eklenen dosyadan geliyor, dosya türünden bağımsız. Ama
+yalnızca Java cevabı **katmanlardan ve zeyilname idempotentliğinden**
+bahsediyor; o kural ancak `.java` açıkken yükleniyor.
+
+| Bulgu | Yakalandı mı |
+|---|---|
+| Maskesiz TCKN / ad — **her iki dosyada da** | |
+| Zeyilname idempotent değil — **yalnızca Java** | |
+| Sağlık verisi analitik ortama kopyalanıyor — **yalnızca SQL** | |
+
+İkinci ve üçüncü satır `applyTo`'nun kanıtı. Birinci satır her iki
+sohbette de çıkıyorsa always-on dosya çalışıyor demektir.
+
+> [!TIP]
+> **Sorguların hepsi hatalı değil — biri temiz.** Araç onu da
+> işaretlediyse not alın: yanlış pozitif, kabul oranının diğer yüzü.
+> Lab 4.7'de buna geri döneceğiz.
 
 **Takılırsanız**
 
@@ -359,6 +375,8 @@ göremiyorsanız:
 | `applyTo` çalıştı mı | |
 
 - [ ] Denendi, sonuç **not alındı** (çalışsın ya da çalışmasın)
+- [ ] `labs/` içindeki iki dosya açıldı; hangi kuralın hangi dosyada
+      yakalandığı not edildi
 
 ---
 

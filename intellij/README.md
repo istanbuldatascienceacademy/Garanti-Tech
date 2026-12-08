@@ -233,12 +233,22 @@ ve `.github/` toplamı.
 
 1. [`.github/instructions/java-servis.instructions.md`](.github/instructions/java-servis.instructions.md)
    dosyasının başındaki `applyTo` satırına bakın
-2. Bir **`.sql`** dosyası açın → yeni sohbette sorun:
-   *Buradaki katman kuralları neler?*
-3. Bir **`.java`** dosyası açın → **ayrı** yeni sohbette aynı soruyu sorun
+2. [`labs/police_sorgulari.sql`](labs/police_sorgulari.sql) açın → yeni
+   sohbette sorun: *Bu dosya kurum standartlarımıza uyuyor mu?*
+3. [`labs/PoliceServisi.java`](labs/PoliceServisi.java) açın → **ayrı**
+   yeni sohbette aynı soruyu sorun
 
-İkinci cevap Controller/Service/Repository katmanlarından ve zeyilname
-idempotentliğinden bahsetmeli, birincisi bahsetmemeli.
+İki dosya da **bilerek hatalı** — ayrıntı için
+[`labs/README.md`](labs/README.md).
+
+İki cevap da maskesiz kişisel veriyi yakalamalı; o kural her isteğe
+ekleniyor. Ama yalnızca Java cevabı Controller/Service/Repository
+katmanlarından ve zeyilname idempotentliğinden bahsetmeli — o kural
+ancak `.java` açıkken yükleniyor.
+
+> [!TIP]
+> Sorguların hepsi hatalı değil, biri temiz. Araç onu da işaretlediyse
+> not alın: yanlış pozitif, kabul oranının diğer yüzü.
 
 > [!NOTE]
 > **Fark göremiyorsanız bu bir hata olmayabilir.** `applyTo` JetBrains'te

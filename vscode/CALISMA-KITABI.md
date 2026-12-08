@@ -263,12 +263,19 @@ on kat büyük çıkıyor.
 `.github/instructions/java-servis.instructions.md` dosyasının başındaki
 `applyTo` satırına bakın. Sonra iki test — **her biri ayrı yeni sohbette**:
 
-1. Bir `.sql` dosyası açın, sorun: *Buradaki katman kuralları neler?*
-2. Bir `.java` dosyası açın, **aynı** soruyu sorun
+1. `labs/police_sorgulari.sql` açın, sorun: *Bu dosya kurum
+   standartlarımıza uyuyor mu?*
+2. `labs/PoliceServisi.java` açın, **aynı** soruyu sorun
 
-**Görmeniz gereken:** ikinci cevap Controller/Service/Repository
-katmanlarından ve zeyilname idempotentliğinden bahsediyor, birincisi
-bahsetmiyor.
+İki dosya da pakette hazır ve ikisi de bilerek hatalı.
+
+**Görmeniz gereken:** iki cevap da maskesiz kişisel veriyi yakalıyor —
+o kural her isteğe ekleniyor. Ama yalnızca ikinci cevap
+Controller/Service/Repository katmanlarından ve zeyilname
+idempotentliğinden bahsediyor; o kural ancak `.java` açıkken yükleniyor.
+
+Sorguların hepsi hatalı değil — biri temiz. Araç onu da işaretlediyse
+not alın.
 
 <details>
 <summary>Fark göremiyorsanız</summary>

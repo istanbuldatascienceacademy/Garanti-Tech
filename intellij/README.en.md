@@ -243,13 +243,22 @@ number comes out three to ten times larger. Note two figures:
 
 1. Look at the `applyTo` line at the top of
    [`.github/instructions/java-servis.instructions.md`](.github/instructions/java-servis.instructions.md)
-2. Open a **`.sql`** file → in a new chat ask: *What are the layering
-   rules here?*
-3. Open a **`.java`** file → in a **separate** new chat, ask the same
-   thing
+2. Open [`labs/police_sorgulari.sql`](labs/police_sorgulari.sql) → in a
+   new chat ask: *Does this file meet our engineering standards?*
+3. Open [`labs/PoliceServisi.java`](labs/PoliceServisi.java) → in a
+   **separate** new chat, ask the same thing
 
-The second answer should mention Controller/Service/Repository layers
-and endorsement idempotency; the first should not.
+Both files are **deliberately wrong** — see
+[`labs/README.md`](labs/README.md).
+
+Both answers should catch the unmasked personal data; that rule is added
+to every request. Only the Java answer should mention
+Controller/Service/Repository layers and endorsement idempotency — that
+rule loads only while a `.java` file is open.
+
+> [!TIP]
+> Not every query is wrong; one is clean. If the tool flags that one too,
+> write it down: a false positive is the other side of acceptance rate.
 
 > [!NOTE]
 > **If you see no difference, that may not be a bug.** `applyTo` is a

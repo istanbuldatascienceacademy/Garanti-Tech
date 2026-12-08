@@ -1531,6 +1531,7 @@ sorunun cevabı yoksa bütçe politikanız sahada **ilk krizde kaldırılır.**
 | `python cost/canli_izleme.py --butce 40` | Bütçe eşiği |
 | `python cost/kabul_orani.py` | Kabul oranı, iki tanımla birden |
 | `python cost/kabul_defteri.py` | Agent koşuları için kredi ağırlıklı kabul oranı |
+| `python cost/arac_kullanimi.py` | Hangi araç kaç kere çağrıldı · kullanılmayan şemalar |
 
 | Kasım 2026 rakamları | |
 |---|---|

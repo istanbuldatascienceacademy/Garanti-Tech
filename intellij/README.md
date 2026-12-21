@@ -1191,6 +1191,7 @@ sebebi söylüyor.
 
 | Belge | Ne işe yarar |
 |---|---|
+| [`TOKEN-TASARRUFU.md`](TOKEN-TASARRUFU.md) | Token tasarrufu · en iyi uygulamalar. Kuruma dönünce elinizde kalacak başvuru belgesi. |
 | [`Konu-Ozetleri.pdf`](Konu-Ozetleri.pdf) | **Basılabilir kitapçık** — konu anlatımı, 18 sayfa A4. Lab adımı içermez |
 | [`CALISMA-KITABI.md`](CALISMA-KITABI.md) | Konu özetleri + aynı lablar anlatımlı hâlde. Sonradan dönmek için |
 | [`LAB-KILAVUZU.md`](LAB-KILAVUZU.md) | Eğitmenli oturum için: adım adım süre bütçeleri ve zamanlama |
